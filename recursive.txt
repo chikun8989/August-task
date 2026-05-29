@@ -1,0 +1,12 @@
+WITH RECURSIVE category_tree AS (
+  SELECT category_id, category_name, level
+  FROM category
+  WHERE category_name  = 'Electronics'
+  UNION ALL 
+  
+  SELECT c.category_id, c.category_name, c.level
+  FROM category c
+  INNER JOIN category_tree ct
+ON c.level = ct.category_id
+)
+SELECT * FROM category_tree;
